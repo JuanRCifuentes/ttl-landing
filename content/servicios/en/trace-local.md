@@ -1,40 +1,43 @@
 ---
-name: Trace Local
-description: An ideal DPP for brands that want to show the story behind their products, with the option to upgrade to Trace Export when they want to export.
-monthlyPrice: ""
-annualPrice: ""
-cta: Learn more
-linkText: "See demo"
-linkHref: "https://dp=69"
-order: 2
+name: Trace Test
+description: An ideal DPP for fabric and materials manufacturers that want to demonstrate the quality of their products and processes. Ideal for meeting the regulations required to export to the European Union.
+monthlyPrice: "$"
+annualPrice: "$"
+cta: Contact sales
+linkText: "Talk to an advisor"
+linkHref: "/aliados"
+cardColor: black
+order: 3
 features:
-  - Digital product passport (DPP)
-  - Local origin traceability
-  - Basic analytics
-  - Support within 48 hours
-  - Upgrade to Trace Export available
+  - Unlimited products
+  - Full materials traceability
+  - Advanced analytics
+  - Dedicated support within 1 hour
+  - Automated reporting
+  - Compliance tools
 ---
 
-## What is Trace Local?
+## What is Trace Manufacturer?
 
-Trace Local is our traceability solution for brands operating in the Latin American market that want to tell the story behind their products. It includes the option to scale up to Trace Export when you decide to export.
+Trace Manufacturer is our specialized solution for manufacturers of fabrics, yarns and textile materials. It lets you demonstrate the quality, origin and production processes of your materials, making regulatory compliance easier for the entire chain.
 
 ## Who is it for?
 
-- Local brands that value transparency with their consumers.
-- Growing companies that plan to export in the future.
-- Businesses that want to stand out with traceability without the complexity of international regulations.
+- Manufacturers of fabrics and textile materials.
+- Suppliers that need to certify their processes for exporting brands.
+- Manufacturing companies that want to meet international traceability regulations.
 
 ## How does it work?
 
-1. **Simplified registration:** Document the origin and process of your products quickly.
-2. **Digital passport:** Generate a DPP with a QR code so your customers can learn the story of each product.
-3. **Analytics:** Access basic metrics on how your digital passports are used and viewed.
-4. **Scalability:** When you are ready to export, upgrade your plan to Trace Export without losing any data.
+1. **Materials registration:** Document each material, its origin, composition and manufacturing process.
+2. **Process traceability:** Map every stage of your production process with verifiable evidence.
+3. **Connection with brands:** Share your traceability information directly with the brands that use your materials.
+4. **Automated reports:** Generate periodic compliance and sustainability reports automatically.
 
 ## Key benefits
 
-- **Accessible transparency** without regulatory complexity.
-- **Connection with consumers** through the story of each product.
-- **A clear growth path** toward international markets.
-- **Affordable pricing** for growing brands.
+- **Unlimited products** with no volume restrictions.
+- **Dedicated support** with a 1-hour response time.
+- **Fully automated** reports and audits.
+- **Positioning as a trusted supplier** for exporting brands.
+- **Regulatory compliance** ready for European and international markets.

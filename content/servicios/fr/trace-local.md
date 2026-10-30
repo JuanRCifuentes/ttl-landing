@@ -1,40 +1,43 @@
 ---
-name: Trace Local
-description: Un DPP idéal pour les marques qui veulent montrer l'histoire derrière leurs produits, avec la possibilité de passer à Trace Export lorsqu'elles souhaitent exporter.
-monthlyPrice: ""
-annualPrice: ""
-cta: En savoir plus
-linkText: "Voir la démo"
-linkHref: "https://dp=69"
-order: 2
+name: Trace Test
+description: Un DPP idéal pour les fabricants de tissus et de fournitures qui veulent démontrer la qualité de leurs produits et de leurs processus. Idéal pour respecter les réglementations exigées pour exporter vers l'Union européenne.
+monthlyPrice: "$"
+annualPrice: "$"
+cta: Contacter l'équipe commerciale
+linkText: "Parler à un conseiller"
+linkHref: "/aliados"
+cardColor: black
+order: 3
 features:
-  - Passeport numérique de produit (DPP)
-  - Traçabilité de l'origine locale
-  - Analyses de base
-  - Assistance sous 48 heures
-  - Passage à Trace Export disponible
+  - Produits illimités
+  - Traçabilité complète des fournitures
+  - Analyses avancées
+  - Assistance dédiée en 1 heure
+  - Automatisation des rapports
+  - Outils de conformité
 ---
 
-## Qu'est-ce que Trace Local ?
+## Qu'est-ce que Trace Manufacturer ?
 
-Trace Local est notre solution de traçabilité pensée pour les marques qui opèrent sur le marché latino-américain et souhaitent raconter l'histoire derrière leurs produits. Elle inclut la possibilité de passer à Trace Export lorsque vous décidez d'exporter.
+Trace Manufacturer est notre solution spécialisée pour les fabricants de tissus, de fils et de fournitures textiles. Elle permet de démontrer la qualité, l'origine et les processus de production de vos matières, en facilitant la conformité réglementaire pour toute la chaîne.
 
 ## Pour qui ?
 
-- Les marques locales qui tiennent à la transparence envers leurs consommateurs.
-- Les entreprises en croissance qui prévoient d'exporter à l'avenir.
-- Les entreprises qui veulent se démarquer grâce à la traçabilité, sans la complexité des réglementations internationales.
+- Les fabricants de tissus et de fournitures textiles.
+- Les fournisseurs qui doivent certifier leurs processus auprès de marques exportatrices.
+- Les entreprises manufacturières qui cherchent à respecter les réglementations internationales de traçabilité.
 
 ## Comment ça marche ?
 
-1. **Enregistrement simplifié :** documentez rapidement l'origine et le processus de vos produits.
-2. **Passeport numérique :** générez un DPP avec QR code pour que vos clients découvrent l'histoire de chaque produit.
-3. **Analyses :** accédez à des indicateurs de base sur l'utilisation et la consultation de vos passeports numériques.
-4. **Évolutivité :** lorsque vous êtes prêt à exporter, passez à l'offre Trace Export sans perdre vos données.
+1. **Enregistrement des fournitures :** documentez chaque matière, son origine, sa composition et son processus de fabrication.
+2. **Traçabilité des processus :** cartographiez chaque étape de votre processus de production avec des preuves vérifiables.
+3. **Lien avec les marques :** partagez vos informations de traçabilité directement avec les marques qui utilisent vos fournitures.
+4. **Rapports automatisés :** générez automatiquement des rapports périodiques de conformité et de durabilité.
 
 ## Principaux avantages
 
-- **Une transparence accessible** sans complexité réglementaire.
-- **Un lien avec le consommateur** grâce à l'histoire de chaque produit.
-- **Une trajectoire de croissance** claire vers les marchés internationaux.
-- **Un prix accessible** pour les marques en phase de croissance.
+- **Produits illimités** sans restriction de volume.
+- **Assistance dédiée** avec un délai de réponse d'une heure.
+- **Automatisation complète** des rapports et des audits.
+- **Positionnement comme fournisseur de confiance** auprès des marques exportatrices.
+- **Conformité réglementaire** prête pour les marchés européens et internationaux.
