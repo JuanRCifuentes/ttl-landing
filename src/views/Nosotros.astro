@@ -1,5 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { getLangFromUrl } from "../i18n/config";
+import type { Alternates } from "../i18n/routes";
+import { useTranslations } from "../i18n/ui";
 import HeroSection from "../components/nosotros/HeroSection.astro";
 import MissionSection from "../components/nosotros/MissionSection.astro";
 import ParallaxSection from "../components/nosotros/ParallaxSection.astro";
@@ -7,9 +10,14 @@ import ParallaxSection from "../components/nosotros/ParallaxSection.astro";
 import ContactSection from "../components/nosotros/ContactSection.astro";
 import WhyUsSection from "../components/nosotros/WhyUsSection.astro";
 import ValuesSection from "../components/empleo/ValuesSection.astro";
+interface Props {
+  alternates: Alternates;
+}
+
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
-<Layout title="Nosotros">
+<Layout title={t("page.about")} alternates={Astro.props.alternates}>
   <div class="isolate">
     <HeroSection />
     <MissionSection />

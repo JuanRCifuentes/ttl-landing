@@ -1,12 +1,23 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import { getEntry, render } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import { render } from "astro:content";
+import { getLangFromUrl } from "../i18n/config";
+import { getLocalizedEntry } from "../i18n/content";
+import type { Alternates } from "../i18n/routes";
 
-const entry = await getEntry("legal", "terms");
+/** A Markdown page with a title and subtitle: the legal pages and the support pages. */
+interface Props {
+  collection: "legal" | "soporte";
+  id: string;
+  alternates: Alternates;
+}
+
+const { collection, id, alternates } = Astro.props;
+const entry = await getLocalizedEntry(collection, id, getLangFromUrl(Astro.url));
 const { Content } = await render(entry);
 ---
 
-<Layout title={entry.data.title}>
+<Layout title={entry.data.title} alternates={alternates}>
   <article class="isolate">
     <div class="px-6 pt-8 pb-16 lg:px-8">
       <div class="mx-auto max-w-2xl pt-12 text-center sm:pt-20">

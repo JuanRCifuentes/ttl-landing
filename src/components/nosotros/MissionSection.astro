@@ -1,7 +1,10 @@
 ---
-import { getEntry } from "astro:content";
+import { getLangFromUrl } from "../../i18n/config";
+import { getLocalizedEntry } from "../../i18n/content";
 
-const { intro, body, stats } = (await getEntry("nosotrosMission", "mission"))!.data;
+const lang = getLangFromUrl(Astro.url);
+
+const { intro, body, stats } = (await getLocalizedEntry("nosotrosMission", "mission", lang)).data;
 ---
 
 <div class="bg-white dark:bg-neutral-900">

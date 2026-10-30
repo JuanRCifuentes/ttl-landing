@@ -1,9 +1,12 @@
 ---
-import { getEntry, getCollection } from "astro:content";
+import { getLangFromUrl } from "../../i18n/config";
+import { getLocalizedEntry, getLocalizedCollection } from "../../i18n/content";
 
-const { tagline, heading } = (await getEntry("empleoValuesIntro", "values-intro"))!.data;
+const lang = getLangFromUrl(Astro.url);
 
-const valuesEntries = await getCollection("values");
+const { tagline, heading } = (await getLocalizedEntry("empleoValuesIntro", "values-intro", lang)).data;
+
+const valuesEntries = await getLocalizedCollection("values", lang);
 const values = valuesEntries.sort((a, b) => a.data.order - b.data.order);
 ---
 

@@ -1,9 +1,13 @@
 ---
-import { getEntry } from "astro:content";
+import { getLangFromUrl } from "../../i18n/config";
+import { getLocalizedEntry } from "../../i18n/content";
+import { localizePath } from "../../i18n/routes";
+
+const lang = getLangFromUrl(Astro.url);
 
 interface Props {}
 
-const { headline, tagline, description, logoImage, logoImageDark, logoAlt, phoneMockupLight, phoneMockupDark, phoneMockupAlt, ctaPrimaryText, ctaPrimaryHref, ctaPrimaryColor, ctaGhostText, ctaGhostHref, ctaGhostColor } = (await getEntry("homeHero", "hero"))!.data;
+const { headline, tagline, description, logoImage, logoImageDark, logoAlt, phoneMockupLight, phoneMockupDark, phoneMockupAlt, ctaPrimaryText, ctaPrimaryHref, ctaPrimaryColor, ctaGhostText, ctaGhostHref, ctaGhostColor } = (await getLocalizedEntry("homeHero", "hero", lang)).data;
 
 const filledStyles = {
   primary: "bg-primary-500 hover:bg-primary-400",
@@ -30,8 +34,8 @@ const ghostStyles = {
       {tagline && <p class="mt-4 text-lg font-semibold text-neutral-800 dark:text-neutral-200">{tagline}</p>}
       {description && <p class="mt-8 text-lg font-medium text-pretty text-neutral-500 sm:text-xl/8 dark:text-neutral-400">{description}</p>}
       <div class="mt-10 flex items-center gap-x-6">
-        <a href={ctaPrimaryHref} class:list={["rounded-md px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors", filledStyles[ctaPrimaryColor]]}>{ctaPrimaryText}</a>
-        <a href={ctaGhostHref} class:list={["text-sm/6 font-semibold", ghostStyles[ctaGhostColor]]}>{ctaGhostText} <span aria-hidden="true">&rarr;</span></a>
+        <a href={localizePath(ctaPrimaryHref, lang)} class:list={["rounded-md px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors", filledStyles[ctaPrimaryColor]]}>{ctaPrimaryText}</a>
+        <a href={localizePath(ctaGhostHref, lang)} class:list={["text-sm/6 font-semibold", ghostStyles[ctaGhostColor]]}>{ctaGhostText} <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
     <div class="mt-16 sm:mt-24 lg:mt-0 lg:shrink-0 lg:grow">

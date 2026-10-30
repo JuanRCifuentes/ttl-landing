@@ -1,10 +1,13 @@
 ---
-import { getEntry, getCollection } from "astro:content";
+import { getLangFromUrl } from "../../i18n/config";
+import { getLocalizedEntry, getLocalizedCollection } from "../../i18n/content";
+
+const lang = getLangFromUrl(Astro.url);
 import { readFileSync, existsSync } from "node:fs";
 
-const { heading, subheading } = (await getEntry("nosotrosTeam", "team"))!.data;
+const { heading, subheading } = (await getLocalizedEntry("nosotrosTeam", "team", lang)).data;
 
-const teamEntries = await getCollection("team");
+const teamEntries = await getLocalizedCollection("team", lang);
 const team = teamEntries.sort((a, b) => a.data.order - b.data.order);
 
 function getIconSvg(icon: string): string {

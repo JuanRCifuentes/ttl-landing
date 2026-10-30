@@ -1,20 +1,22 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import { getCollection, render } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import { render, type CollectionEntry } from "astro:content";
+import { getLangFromUrl, formatDate } from "../i18n/config";
+import { localizedRoute, localizePath, type Alternates } from "../i18n/routes";
+import { useTranslations } from "../i18n/ui";
 
-export async function getStaticPaths() {
-  const posts = await getCollection("blog");
-  return posts.map((post) => ({
-    params: { id: post.id },
-    props: { post },
-  }));
+interface Props {
+  entry: CollectionEntry<"blog">;
+  alternates: Alternates;
 }
 
-const { post } = Astro.props;
+const { entry: post, alternates } = Astro.props;
 const { Content } = await render(post);
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
-<Layout title={post.data.title}>
+<Layout title={post.data.title} description={post.data.description} alternates={alternates}>
   <article class="bg-background pt-8 pb-24 sm:pt-12 sm:pb-32">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
       <!-- TOC + Content layout -->
@@ -26,7 +28,7 @@ const { Content } = await render(post);
             type="button"
             class="flex w-full items-center justify-between p-4 lg:pointer-events-none"
           >
-            <h2 class="text-sm font-semibold text-primary-600 lg:text-xs lg:uppercase lg:tracking-wide lg:text-neutral-500 dark:text-primary-400 dark:lg:text-neutral-400">Contenido</h2>
+            <h2 class="text-sm font-semibold text-primary-600 lg:text-xs lg:uppercase lg:tracking-wide lg:text-neutral-500 dark:text-primary-400 dark:lg:text-neutral-400">{t("toc.title")}</h2>
             <svg id="toc-chevron" class="size-5 text-primary-500 transition-transform duration-200 dark:text-primary-400 lg:hidden" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.832 6.29 12.77a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z" clip-rule="evenodd" />
             </svg>
@@ -38,13 +40,13 @@ const { Content } = await render(post);
         <div class="min-w-0">
           <!-- Header -->
           <div class="mb-12">
-            <a href="/blog" class="text-sm/6 font-semibold text-primary-600 dark:text-primary-400">&larr; Volver al blog</a>
+            <a href={localizedRoute("blog", lang)} class="text-sm/6 font-semibold text-primary-600 dark:text-primary-400">&larr; {t("blog.back")}</a>
             <div class="mt-6 flex flex-wrap items-center gap-3">
               <span class="inline-flex items-center rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-500/10 dark:text-primary-400">
                 {post.data.category}
               </span>
               <time datetime={post.data.date.toISOString()} class="text-sm text-neutral-500 dark:text-neutral-400">
-                {post.data.date.toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" })}
+                {formatDate(post.data.date, lang)}
               </time>
             </div>
             <h1 class="mt-4 text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl dark:text-white">{post.data.title}</h1>
@@ -69,14 +71,14 @@ const { Content } = await render(post);
               <h2 class="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl dark:text-white">{post.data.ctaTitle}</h2>
               <p class="mx-auto mt-4 max-w-xl text-base/7 text-neutral-600 dark:text-neutral-400">{post.data.ctaMessage}</p>
               <div class="mt-8">
-                <a href={post.data.ctaLink} class="rounded-md bg-primary-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">{post.data.ctaButtonText}</a>
+                <a href={localizePath(post.data.ctaLink, lang)} class="rounded-md bg-primary-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">{post.data.ctaButtonText}</a>
               </div>
             </div>
           )}
 
           <!-- Back link -->
           <div class="mt-12 mb-20 lg:mb-0">
-            <a href="/blog" class="text-sm/6 font-semibold text-primary-600 dark:text-primary-400">&larr; Volver al blog</a>
+            <a href={localizedRoute("blog", lang)} class="text-sm/6 font-semibold text-primary-600 dark:text-primary-400">&larr; {t("blog.back")}</a>
           </div>
         </div>
       </div>

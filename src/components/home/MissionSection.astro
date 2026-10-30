@@ -1,9 +1,12 @@
 ---
-import { getEntry } from "astro:content";
+import { getLangFromUrl } from "../../i18n/config";
+import { getLocalizedEntry } from "../../i18n/content";
+
+const lang = getLangFromUrl(Astro.url);
 
 interface Props {}
 
-const { tagline, heading, description, image, imageDark, imageAlt, stats } = (await getEntry("homeMission", "mission"))!.data;
+const { tagline, heading, description, image, imageDark, imageAlt, stats } = (await getLocalizedEntry("homeMission", "mission", lang)).data;
 ---
 
 <div class="relative bg-white dark:bg-neutral-900">

@@ -2,6 +2,12 @@
 import { appConfig } from "../config";
 import { getCollection } from "astro:content";
 import { readFileSync } from "node:fs";
+import { getLangFromUrl } from "../i18n/config";
+import { localizedRoute, localizePath } from "../i18n/routes";
+import { useTranslations } from "../i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 
 const currentYear = new Date().getFullYear();
 
@@ -23,66 +29,66 @@ const socials = socialsEntries
       <div class="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
         <div class="md:grid md:grid-cols-2 md:gap-8">
           <div>
-            <h3 class="text-sm/6 font-semibold text-neutral-900 dark:text-white">Servicios</h3>
+            <h3 class="text-sm/6 font-semibold text-neutral-900 dark:text-white">{t("footer.services")}</h3>
             <ul role="list" class="mt-6 space-y-4">
               <li>
-                <a href="/servicios/trace-export" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Trace Export</a>
+                <a href={localizePath("/servicios/trace-export", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Trace Export</a>
               </li>
               <li>
-                <a href="/servicios/trace-local" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Trace Local</a>
+                <a href={localizePath("/servicios/trace-local", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Trace Local</a>
               </li>
               <li>
-                <a href="/servicios/trace-manufacturer" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Trace Manufacturer</a>
+                <a href={localizePath("/servicios/trace-manufacturer", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Trace Manufacturer</a>
               </li>
             </ul>
           </div>
           <div class="mt-10 md:mt-0">
-            <h3 class="text-sm/6 font-semibold text-neutral-900 dark:text-white">Soporte</h3>
+            <h3 class="text-sm/6 font-semibold text-neutral-900 dark:text-white">{t("footer.support")}</h3>
             <ul role="list" class="mt-6 space-y-4">
               <li>
-                <a href="/soporte/ticket" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Enviar ticket</a>
+                <a href={localizedRoute("ticket", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{t("footer.ticket")}</a>
               </li>
               <li>
-                <a href="/soporte/documentacion" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Documentación</a>
+                <a href={localizedRoute("documentacion", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{t("footer.docs")}</a>
               </li>
               <li>
-                <a href="/soporte/guias" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Guías</a>
+                <a href={localizedRoute("guias", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{t("footer.guides")}</a>
               </li>
               <li>
-                <a href="/normativas" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Normativas</a>
+                <a href={localizedRoute("normativas", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{t("footer.regulations")}</a>
               </li>
             </ul>
           </div>
         </div>
         <div class="md:grid md:grid-cols-2 md:gap-8">
           <div>
-            <h3 class="text-sm/6 font-semibold text-neutral-900 dark:text-white">Empresa</h3>
+            <h3 class="text-sm/6 font-semibold text-neutral-900 dark:text-white">{t("footer.company")}</h3>
             <ul role="list" class="mt-6 space-y-4">
               <li>
-                <a href="/nosotros" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Nosotros</a>
+                <a href={localizedRoute("nosotros", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{t("nav.about")}</a>
               </li>
               <li>
-                <a href="/blog" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Blog</a>
+                <a href={localizedRoute("blog", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{t("nav.blog")}</a>
               </li>
               <li>
-                <a href="/empleo" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Empleo</a>
+                <a href={localizedRoute("empleo", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{t("nav.careers")}</a>
               </li>
               <li>
-                <a href="/aliados" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Aliados</a>
+                <a href={localizedRoute("aliados", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{t("nav.partners")}</a>
               </li>
             </ul>
           </div>
           <div class="mt-10 md:mt-0">
-            <h3 class="text-sm/6 font-semibold text-neutral-900 dark:text-white">Legal</h3>
+            <h3 class="text-sm/6 font-semibold text-neutral-900 dark:text-white">{t("footer.legal")}</h3>
             <ul role="list" class="mt-6 space-y-4">
               <li>
-                <a href="/legal/terminos" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Términos de servicio</a>
+                <a href={localizedRoute("terminos", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{t("footer.terms")}</a>
               </li>
               <li>
-                <a href="/legal/privacidad" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Política de privacidad</a>
+                <a href={localizedRoute("privacidad", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{t("footer.privacy")}</a>
               </li>
               <li>
-                <a href="/legal/licencia" class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Licencia</a>
+                <a href={localizedRoute("licencia", lang)} class="text-sm/6 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{t("footer.license")}</a>
               </li>
             </ul>
           </div>
@@ -93,13 +99,13 @@ const socials = socialsEntries
     <!-- Newsletter -->
     <div class="mt-16 border-t border-neutral-900/10 pt-8 sm:flex sm:items-center sm:justify-between dark:border-white/10">
       <div>
-        <h3 class="text-sm/6 font-semibold text-neutral-900 dark:text-white">Suscríbete a nuestro boletín</h3>
-        <p class="mt-1 text-sm/6 text-neutral-600 dark:text-neutral-400">Recibe las últimas noticias sobre trazabilidad y sostenibilidad textil.</p>
+        <h3 class="text-sm/6 font-semibold text-neutral-900 dark:text-white">{t("footer.newsletterTitle")}</h3>
+        <p class="mt-1 text-sm/6 text-neutral-600 dark:text-neutral-400">{t("footer.newsletterText")}</p>
       </div>
       <form class="mt-4 sm:mt-0 sm:ml-8 flex gap-x-3 shrink-0">
-        <label for="email-address" class="sr-only">Correo electrónico</label>
-        <input id="email-address" name="email" type="email" required autocomplete="email" placeholder="tu@email.com" class="w-full sm:w-64 rounded-md bg-white px-3.5 py-2 text-base text-neutral-900 outline-1 -outline-offset-1 outline-neutral-300 placeholder:text-neutral-400 focus:outline-2 focus:-outline-offset-2 focus:outline-primary-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-neutral-500 dark:focus:outline-primary-500" />
-        <button type="submit" class="flex-none rounded-md bg-primary-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-primary-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 dark:bg-primary-500 dark:hover:bg-primary-400 dark:focus-visible:outline-primary-500">Suscribirse</button>
+        <label for="email-address" class="sr-only">{t("footer.emailLabel")}</label>
+        <input id="email-address" name="email" type="email" required autocomplete="email" placeholder={t("footer.emailPlaceholder")} class="w-full sm:w-64 rounded-md bg-white px-3.5 py-2 text-base text-neutral-900 outline-1 -outline-offset-1 outline-neutral-300 placeholder:text-neutral-400 focus:outline-2 focus:-outline-offset-2 focus:outline-primary-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-neutral-500 dark:focus:outline-primary-500" />
+        <button type="submit" class="flex-none rounded-md bg-primary-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-primary-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 dark:bg-primary-500 dark:hover:bg-primary-400 dark:focus-visible:outline-primary-500">{t("footer.subscribe")}</button>
       </form>
     </div>
 
@@ -114,7 +120,7 @@ const socials = socialsEntries
         ))}
       </div>
       <p class="mt-8 text-sm/6 text-neutral-600 md:order-1 md:mt-0 dark:text-neutral-400">
-        &copy; {currentYear} {appConfig.name}. Todos los derechos reservados.
+        &copy; {currentYear} {appConfig.name}. {t("footer.rights")}
       </p>
     </div>
   </div>

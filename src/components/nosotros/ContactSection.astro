@@ -1,11 +1,15 @@
 ---
 import { appConfig } from "../../config";
-import { getCollection, getEntry } from "astro:content";
+import { getLangFromUrl } from "../../i18n/config";
+import { getLocalizedEntry, getLocalizedCollection } from "../../i18n/content";
+import { localizePath } from "../../i18n/routes";
+
+const lang = getLangFromUrl(Astro.url);
 import { readFileSync } from "node:fs";
 
-const { heading, description, dividerText, primaryText, primaryHref, primaryColor, ghostText, ghostHref, ghostColor } = (await getEntry("nosotrosContact", "contact"))!.data;
+const { heading, description, dividerText, primaryText, primaryHref, primaryColor, ghostText, ghostHref, ghostColor } = (await getLocalizedEntry("nosotrosContact", "contact", lang)).data;
 
-const socialsEntries = await getCollection("socials");
+const socialsEntries = await getLocalizedCollection("socials", lang);
 const socials = socialsEntries
   .sort((a, b) => a.data.order - b.data.order)
   .map((s) => ({
@@ -34,13 +38,13 @@ const ghostStyles = {
       <p class="mt-6 text-lg/8 text-neutral-600 dark:text-neutral-400">{description}</p>
       <div class="mt-10">
         <a
-          href={primaryHref}
+          href={localizePath(primaryHref, lang)}
           class:list={["rounded-md px-5 py-3 text-sm font-semibold text-white shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2", filledStyles[primaryColor]]}
         >
           {primaryText}
         </a>
         {ghostText && (
-          <a href={ghostHref} class:list={["ml-4 text-sm font-semibold", ghostStyles[ghostColor]]}>
+          <a href={localizePath(ghostHref, lang)} class:list={["ml-4 text-sm font-semibold", ghostStyles[ghostColor]]}>
             {ghostText} <span aria-hidden="true">&rarr;</span>
           </a>
         )}

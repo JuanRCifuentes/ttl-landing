@@ -2,24 +2,33 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { getLangFromUrl, localeInfo, locales } from "../i18n/config";
+import type { Alternates } from "../i18n/routes";
+import { useTranslations } from "../i18n/ui";
 
 interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  /** URL of this page in every locale (language switcher + hreflang). */
+  alternates: Alternates;
 }
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 
 const {
   title,
-  description = "Trazabilidad y pasaportes digitales para la industria textil en Latinoamérica.",
+  description = t("meta.description"),
   ogImage = "https://zqjtorjrxmxhbsskrxxu.supabase.co/storage/v1/object/public/mvp3/ttl_logo.png",
+  alternates,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = ogImage.startsWith("http") ? ogImage : new URL(ogImage, Astro.site).toString();
 ---
 
-<html lang="es">
+<html lang={localeInfo[lang].bcp47}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -32,18 +41,24 @@ const ogImageURL = ogImage.startsWith("http") ? ogImage : new URL(ogImage, Astro
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalURL} />
+		{locales.map((l) => (
+			<link rel="alternate" hreflang={localeInfo[l].bcp47} href={new URL(alternates[l], Astro.site)} />
+		))}
+		<link rel="alternate" hreflang="x-default" href={new URL(alternates.es, Astro.site)} />
 
 		<!-- Open Graph / WhatsApp -->
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={`${title} | Textile Trace Latam`} />
 		<meta property="og:description" content={description} />
+		<meta property="og:locale" content={localeInfo[lang].og} />
 		<meta property="og:image" content={ogImageURL} />
 
 		<title>{title} | Textile Trace Latam</title>
 	</head>
 	<body class="min-h-screen bg-background text-foreground">
-		<Header />
+		<Header alternates={alternates} />
 		<main>
 			<slot />
 		</main>

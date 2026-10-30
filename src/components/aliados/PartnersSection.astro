@@ -1,7 +1,10 @@
 ---
-import { getCollection } from "astro:content";
+import { getLangFromUrl } from "../../i18n/config";
+import { getLocalizedCollection } from "../../i18n/content";
 
-const aliadosEntries = await getCollection("aliados");
+const lang = getLangFromUrl(Astro.url);
+
+const aliadosEntries = await getLocalizedCollection("aliados", lang);
 const aliados = aliadosEntries.sort((a, b) => a.data.order - b.data.order);
 ---
 

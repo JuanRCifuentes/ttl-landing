@@ -1,7 +1,11 @@
 ---
-import { getEntry } from "astro:content";
+import { getLangFromUrl } from "../../i18n/config";
+import { getLocalizedEntry } from "../../i18n/content";
+import { localizePath } from "../../i18n/routes";
 
-const { heading, description, primaryText, primaryHref, primaryColor, ghostText, ghostHref, ghostColor } = (await getEntry("empleoCta", "cta"))!.data;
+const lang = getLangFromUrl(Astro.url);
+
+const { heading, description, primaryText, primaryHref, primaryColor, ghostText, ghostHref, ghostColor } = (await getLocalizedEntry("empleoCta", "cta", lang)).data;
 
 const filledStyles = {
   primary: "bg-primary-600 hover:bg-primary-500 focus-visible:outline-primary-600",
@@ -22,8 +26,8 @@ const ghostStyles = {
       <h2 class="text-4xl font-semibold tracking-tight text-pretty text-neutral-900 sm:text-5xl dark:text-white">{heading}</h2>
       <p class="mx-auto mt-6 max-w-xl text-lg/8 text-neutral-600 dark:text-neutral-400">{description}</p>
       <div class="mt-10 flex items-center justify-center gap-x-6">
-        <a href={primaryHref} class:list={["rounded-md px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2", filledStyles[primaryColor]]}>{primaryText}</a>
-        <a href={ghostHref} class:list={["text-sm/6 font-semibold", ghostStyles[ghostColor]]}>{ghostText} <span aria-hidden="true">&rarr;</span></a>
+        <a href={localizePath(primaryHref, lang)} class:list={["rounded-md px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2", filledStyles[primaryColor]]}>{primaryText}</a>
+        <a href={localizePath(ghostHref, lang)} class:list={["text-sm/6 font-semibold", ghostStyles[ghostColor]]}>{ghostText} <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </div>

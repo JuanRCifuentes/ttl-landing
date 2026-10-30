@@ -1,5 +1,22 @@
 ---
 import "../styles/global.css";
+import { defaultLang, locales } from "../i18n/config";
+import { localizedRoute } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+
+// One 404.html serves every locale, so the text is swapped in the browser from the URL prefix.
+const keys = ["notFound.pageTitle", "notFound.badge", "notFound.heading", "notFound.text", "notFound.note", "notFound.home", "notFound.services", "notFound.imageAlt"] as const;
+const i18n = Object.fromEntries(
+  locales.map((l) => [
+    l,
+    {
+      text: Object.fromEntries(keys.map((k) => [k, ui[l][k]])),
+      home: localizedRoute("home", l),
+      services: localizedRoute("servicios", l),
+    },
+  ]),
+);
+const t = i18n[defaultLang].text;
 
 const missingPageImage =
   "https://zqjtorjrxmxhbsskrxxu.supabase.co/storage/v1/object/public/blog%20images/WhatsApp%20Image%202026-02-10%20at%2011.04.24%20PM.jpeg";
@@ -10,7 +27,7 @@ const missingPageImage =
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
-    <title>Página no encontrada | Textile Trace Latam</title>
+    <title>{t["notFound.pageTitle"]} | Textile Trace Latam</title>
   </head>
   <body class="min-h-screen bg-background text-foreground">
     <main class="relative isolate min-h-screen overflow-hidden">
@@ -24,32 +41,34 @@ const missingPageImage =
           <p class="inline-flex items-center gap-2 rounded-full border border-primary-300/35 bg-primary-100/35 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-primary-700">
             404
             <span class="inline-block h-1.5 w-1.5 rounded-full bg-primary-500"></span>
-            Fuera del telar
+            <span data-i18n="notFound.badge">{t["notFound.badge"]}</span>
           </p>
 
           <h1 class="mt-6 text-balance text-4xl font-semibold leading-tight text-neutral-900 sm:text-5xl lg:text-6xl">
-            Esta ruta soltó el hilo.
+            <span data-i18n="notFound.heading">{t["notFound.heading"]}</span>
           </h1>
           <p class="mt-5 max-w-xl text-pretty text-base leading-relaxed text-neutral-700 sm:text-lg">
-            No encontramos esta página. Quizá cambió de lugar o cerró su ciclo dentro de la colección.
+            <span data-i18n="notFound.text">{t["notFound.text"]}</span>
           </p>
 
           <div class="thread-note mt-7 inline-flex items-center rounded-2xl border border-primary-200/45 bg-primary-50/45 px-4 py-3 text-sm text-neutral-700 sm:text-base">
-            <span>Tejamos una nueva ruta desde aquí.</span>
+            <span data-i18n="notFound.note">{t["notFound.note"]}</span>
           </div>
 
           <div class="mt-9 flex flex-wrap gap-3">
             <a
               href="/"
+              data-i18n-href="home"
               class="inline-flex items-center justify-center rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_26px_rgba(158,84,37,0.26)] transition-transform duration-300 hover:-translate-y-0.5 hover:bg-primary-500"
             >
-              Regresar al inicio
+              <span data-i18n="notFound.home">{t["notFound.home"]}</span>
             </a>
             <a
-              href="/servicios"
+              href={i18n[defaultLang].services}
+              data-i18n-href="services"
               class="inline-flex items-center justify-center rounded-xl border border-primary-300/60 bg-primary-100/30 px-6 py-3 text-sm font-semibold text-primary-800 transition-transform duration-300 hover:-translate-y-0.5 hover:border-primary-400/70 hover:bg-primary-100/55"
             >
-              Explorar servicios
+              <span data-i18n="notFound.services">{t["notFound.services"]}</span>
             </a>
           </div>
         </div>
@@ -60,7 +79,8 @@ const missingPageImage =
             <div class="textile-grid rounded-[1.8rem] p-4 sm:p-5">
               <img
                 src={missingPageImage}
-                alt="Detalle textil para ilustrar página no encontrada"
+                alt={t["notFound.imageAlt"]}
+                data-i18n-alt="notFound.imageAlt"
                 class="h-72 w-full rounded-[1.4rem] object-cover shadow-[0_20px_34px_rgba(92,59,29,0.3)] sm:h-[29rem]"
                 loading="eager"
               />
@@ -71,6 +91,17 @@ const missingPageImage =
         </div>
       </section>
     </main>
+    <script is:inline define:vars={{ i18n }}>
+      const lang = location.pathname.split("/")[1];
+      const strings = i18n[lang];
+      if (strings) {
+        document.documentElement.lang = lang;
+        document.title = `${strings.text["notFound.pageTitle"]} | Textile Trace Latam`;
+        document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = strings.text[el.dataset.i18n]));
+        document.querySelectorAll("[data-i18n-alt]").forEach((el) => (el.alt = strings.text[el.dataset.i18nAlt]));
+        document.querySelectorAll("[data-i18n-href]").forEach((el) => (el.href = strings[el.dataset.i18nHref]));
+      }
+    </script>
   </body>
 </html>
 

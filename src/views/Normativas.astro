@@ -1,10 +1,20 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { getCollection } from "astro:content";
 import { readFileSync } from "node:fs";
-import { resolveRegions, regionDisplayLabels } from "../regions";
+import { resolveRegions } from "../regions";
+import { getLangFromUrl, formatDate } from "../i18n/config";
+import { entryPath, getLocalizedCollection } from "../i18n/content";
+import type { Alternates } from "../i18n/routes";
+import { categoryLabel, useTranslations } from "../i18n/ui";
 
-const normativas = (await getCollection("normativas")).sort(
+interface Props {
+  alternates: Alternates;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const normativas = (await getLocalizedCollection("normativas", lang)).sort(
   (a, b) => a.data.order - b.data.order
 );
 
@@ -31,13 +41,13 @@ const defaultColor = {
 };
 ---
 
-<Layout title="Normativas">
+<Layout title={t("regulations.title")} alternates={Astro.props.alternates}>
   <div class="bg-background pb-24 sm:pb-32">
     <!-- Header -->
     <div class="px-6 pt-8 pb-16 lg:px-8">
       <div class="mx-auto max-w-2xl pt-12 text-center sm:pt-20">
-        <h1 class="text-5xl font-semibold tracking-tight text-neutral-900 sm:text-7xl dark:text-white">Normativas</h1>
-        <p class="mt-8 text-lg font-medium text-pretty text-neutral-500 sm:text-xl/8 dark:text-neutral-400">Regulaciones y estándares aplicables a la trazabilidad textil.</p>
+        <h1 class="text-5xl font-semibold tracking-tight text-neutral-900 sm:text-7xl dark:text-white">{t("regulations.title")}</h1>
+        <p class="mt-8 text-lg font-medium text-pretty text-neutral-500 sm:text-xl/8 dark:text-neutral-400">{t("regulations.subtitle")}</p>
       </div>
     </div>
 
@@ -64,7 +74,7 @@ const defaultColor = {
                     const color = categoryColors[cat] || defaultColor;
                     return (
                       <span class={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${color.bg} ${color.text}`}>
-                        {cat}
+                        {categoryLabel(cat, lang)}
                       </span>
                     );
                   })}
@@ -73,13 +83,13 @@ const defaultColor = {
               </div>
               <div class="flex shrink-0 items-center gap-4">
                 <time datetime={normativa.data.date.toISOString()} class="text-sm text-neutral-500 dark:text-neutral-400">
-                  {normativa.data.date.toLocaleDateString("es-ES", { year: "numeric", month: "short", day: "numeric" })}
+                  {formatDate(normativa.data.date, lang, "short")}
                 </time>
                 <a
-                  href={`/normativas/${normativa.id}`}
+                  href={entryPath("normativas", normativa, lang)}
                   class="text-sm font-semibold text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300 whitespace-nowrap"
                 >
-                  Conocer más &rarr;
+                  {t("regulations.learnMore")} &rarr;
                 </a>
               </div>
             </div>

@@ -1,0 +1,17 @@
+---
+headline: "Passaportes digitais de produto (DPP)"
+tagline: "Uma ferramenta digital que dá vida à história de um produto."
+description: "Reúne e comunica informações-chave ao longo de todo o seu ciclo de vida, desde a origem dos materiais e os processos de fabricação até o uso, o reparo e o fim de vida. Com o DPP, as marcas podem melhorar a rastreabilidade, cumprir as novas regulamentações e comunicar a história viva e o impacto de cada produto, reforçando sua proposta de valor para o consumidor."
+logoImage: "/logo_complete-black.svg"
+logoImageDark: "/logo_complete-white.svg"
+logoAlt: "Textile Trace Latam"
+phoneMockupLight: "https://xhfttqvimvxbjvjpxvjb.supabase.co/storage/v1/object/public/temp_ttl/Create%20Next%20App.png"
+phoneMockupDark: "https://xhfttqvimvxbjvjpxvjb.supabase.co/storage/v1/object/public/temp_ttl/Create%20Next%20App%202.png"
+phoneMockupAlt: "Captura de tela do aplicativo"
+ctaPrimaryText: "Quero criar meu DPP"
+ctaPrimaryHref: "/servicios"
+ctaPrimaryColor: "primary"
+ctaGhostText: "Quero saber mais"
+ctaGhostHref: "/pt/blog/o-que-e-passaporte-digital-de-produto"
+ctaGhostColor: "neutral"
+---

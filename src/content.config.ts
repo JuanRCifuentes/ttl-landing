@@ -1,11 +1,18 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
+import { translatedLocales } from "./i18n/config";
+
+/** Match a single-file collection plus its translations in `<lang>/` subfolders. */
+const localized = (file: string) => [file, ...translatedLocales.map((lang) => `${lang}/${file}`)];
+
+/** Optional translated URL slug for detail pages (translations only; see src/i18n/content.ts). */
+const urlSlug = z.string().optional();
 
 const buttonColor = z.enum(["primary", "secondary", "neutral"]).default("primary");
 const contactCardIcon = z.enum(["mail", "location", "phone", "link", "clock", "building"]).default("mail");
 
 const homeHero = defineCollection({
-  loader: glob({ pattern: "hero.md", base: "content/home" }),
+  loader: glob({ pattern: localized("hero.md"), base: "content/home" }),
   schema: z.object({
     headline: z.string(),
     tagline: z.string().optional(),
@@ -26,7 +33,7 @@ const homeHero = defineCollection({
 });
 
 const homeTrust = defineCollection({
-  loader: glob({ pattern: "trust.md", base: "content/home" }),
+  loader: glob({ pattern: localized("trust.md"), base: "content/home" }),
   schema: z.object({
     tagline: z.string(),
     heading: z.string(),
@@ -40,7 +47,7 @@ const homeTrust = defineCollection({
 });
 
 const homeFeatures = defineCollection({
-  loader: glob({ pattern: "features.md", base: "content/home" }),
+  loader: glob({ pattern: localized("features.md"), base: "content/home" }),
   schema: z.object({
     tagline: z.string(),
     heading: z.string(),
@@ -67,7 +74,7 @@ const homeFeatures = defineCollection({
 });
 
 const homeHowItWorks = defineCollection({
-  loader: glob({ pattern: "how-it-works.md", base: "content/home" }),
+  loader: glob({ pattern: localized("how-it-works.md"), base: "content/home" }),
   schema: z.object({
     tagline: z.string(),
     heading: z.string(),
@@ -82,7 +89,7 @@ const homeHowItWorks = defineCollection({
 });
 
 const homeMission = defineCollection({
-  loader: glob({ pattern: "mission.md", base: "content/home" }),
+  loader: glob({ pattern: localized("mission.md"), base: "content/home" }),
   schema: z.object({
     tagline: z.string(),
     heading: z.string(),
@@ -100,7 +107,7 @@ const homeMission = defineCollection({
 });
 
 const homeBlog = defineCollection({
-  loader: glob({ pattern: "blog.md", base: "content/home" }),
+  loader: glob({ pattern: localized("blog.md"), base: "content/home" }),
   schema: z.object({
     tagline: z.string(),
     heading: z.string(),
@@ -112,7 +119,7 @@ const homeBlog = defineCollection({
 });
 
 const homeCta = defineCollection({
-  loader: glob({ pattern: "cta.md", base: "content/home" }),
+  loader: glob({ pattern: localized("cta.md"), base: "content/home" }),
   schema: z.object({
     heading: z.string(),
     description: z.string(),
@@ -126,7 +133,7 @@ const homeCta = defineCollection({
 });
 
 const nosotrosHero = defineCollection({
-  loader: glob({ pattern: "hero.md", base: "content/nosotros" }),
+  loader: glob({ pattern: localized("hero.md"), base: "content/nosotros" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -134,7 +141,7 @@ const nosotrosHero = defineCollection({
 });
 
 const nosotrosMission = defineCollection({
-  loader: glob({ pattern: "mission.md", base: "content/nosotros" }),
+  loader: glob({ pattern: localized("mission.md"), base: "content/nosotros" }),
   schema: z.object({
     intro: z.string(),
     body: z.string(),
@@ -148,7 +155,7 @@ const nosotrosMission = defineCollection({
 });
 
 const nosotrosParallax = defineCollection({
-  loader: glob({ pattern: "parallax.md", base: "content/nosotros" }),
+  loader: glob({ pattern: localized("parallax.md"), base: "content/nosotros" }),
   schema: z.object({
     image: z.string(),
     imageDark: z.string().optional(),
@@ -159,7 +166,7 @@ const nosotrosParallax = defineCollection({
 });
 
 const nosotrosTeam = defineCollection({
-  loader: glob({ pattern: "team.md", base: "content/nosotros" }),
+  loader: glob({ pattern: localized("team.md"), base: "content/nosotros" }),
   schema: z.object({
     heading: z.string(),
     subheading: z.string(),
@@ -167,7 +174,7 @@ const nosotrosTeam = defineCollection({
 });
 
 const nosotrosContact = defineCollection({
-  loader: glob({ pattern: "contact.md", base: "content/nosotros" }),
+  loader: glob({ pattern: localized("contact.md"), base: "content/nosotros" }),
   schema: z.object({
     heading: z.string(),
     description: z.string(),
@@ -182,7 +189,7 @@ const nosotrosContact = defineCollection({
 });
 
 const nosotrosWhyUs = defineCollection({
-  loader: glob({ pattern: "why-us.md", base: "content/nosotros" }),
+  loader: glob({ pattern: localized("why-us.md"), base: "content/nosotros" }),
   schema: z.object({
     tagline: z.string(),
     heading: z.string(),
@@ -196,7 +203,7 @@ const nosotrosWhyUs = defineCollection({
 });
 
 const empleoHero = defineCollection({
-  loader: glob({ pattern: "hero.md", base: "content/empleo" }),
+  loader: glob({ pattern: localized("hero.md"), base: "content/empleo" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -204,7 +211,7 @@ const empleoHero = defineCollection({
 });
 
 const empleoWhyJoin = defineCollection({
-  loader: glob({ pattern: "why-join.md", base: "content/empleo" }),
+  loader: glob({ pattern: localized("why-join.md"), base: "content/empleo" }),
   schema: z.object({
     tagline: z.string(),
     heading: z.string(),
@@ -218,7 +225,7 @@ const empleoWhyJoin = defineCollection({
 });
 
 const empleoValuesIntro = defineCollection({
-  loader: glob({ pattern: "values-intro.md", base: "content/empleo" }),
+  loader: glob({ pattern: localized("values-intro.md"), base: "content/empleo" }),
   schema: z.object({
     tagline: z.string(),
     heading: z.string(),
@@ -226,7 +233,7 @@ const empleoValuesIntro = defineCollection({
 });
 
 const empleoCta = defineCollection({
-  loader: glob({ pattern: "cta.md", base: "content/empleo" }),
+  loader: glob({ pattern: localized("cta.md"), base: "content/empleo" }),
   schema: z.object({
     heading: z.string(),
     description: z.string(),
@@ -240,7 +247,7 @@ const empleoCta = defineCollection({
 });
 
 const aliadosHero = defineCollection({
-  loader: glob({ pattern: "hero.md", base: "content/aliados-page" }),
+  loader: glob({ pattern: localized("hero.md"), base: "content/aliados-page" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -248,7 +255,7 @@ const aliadosHero = defineCollection({
 });
 
 const aliadosForm = defineCollection({
-  loader: glob({ pattern: "form.md", base: "content/aliados-page" }),
+  loader: glob({ pattern: localized("form.md"), base: "content/aliados-page" }),
   schema: z.object({
     heading: z.string(),
     description: z.string(),
@@ -273,7 +280,7 @@ const aliadosForm = defineCollection({
 });
 
 const aliadosCta = defineCollection({
-  loader: glob({ pattern: "cta.md", base: "content/aliados-page" }),
+  loader: glob({ pattern: localized("cta.md"), base: "content/aliados-page" }),
   schema: z.object({
     heading: z.string(),
     description: z.string(),
@@ -287,7 +294,7 @@ const aliadosCta = defineCollection({
 });
 
 const contactanosCta = defineCollection({
-  loader: glob({ pattern: "cta.md", base: "content/contactanos" }),
+  loader: glob({ pattern: localized("cta.md"), base: "content/contactanos" }),
   schema: z.object({
     heading: z.string(),
     description: z.string(),
@@ -301,7 +308,7 @@ const contactanosCta = defineCollection({
 });
 
 const contactanosHero = defineCollection({
-  loader: glob({ pattern: "hero.md", base: "content/contactanos" }),
+  loader: glob({ pattern: localized("hero.md"), base: "content/contactanos" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -309,14 +316,14 @@ const contactanosHero = defineCollection({
 });
 
 const contactanosInfo = defineCollection({
-  loader: glob({ pattern: "info.md", base: "content/contactanos" }),
+  loader: glob({ pattern: localized("info.md"), base: "content/contactanos" }),
   schema: z.object({
     socialsLabel: z.string().default("Síguenos"),
   }),
 });
 
 const contactanosCards = defineCollection({
-  loader: glob({ pattern: "cards/*.md", base: "content/contactanos" }),
+  loader: glob({ pattern: "**/*.md", base: "content/contactanos/cards" }),
   schema: z.object({
     title: z.string(),
     value: z.string(),
@@ -347,6 +354,7 @@ const values = defineCollection({
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "content/blog" }),
   schema: z.object({
+    urlSlug,
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
@@ -411,6 +419,7 @@ const soporte = defineCollection({
 const guias = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "content/guias" }),
   schema: z.object({
+    urlSlug,
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
@@ -421,6 +430,7 @@ const guias = defineCollection({
 const normativas = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "content/normativas" }),
   schema: z.object({
+    urlSlug,
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),

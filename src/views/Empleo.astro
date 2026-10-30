@@ -1,12 +1,20 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { getLangFromUrl } from "../i18n/config";
+import type { Alternates } from "../i18n/routes";
+import { useTranslations } from "../i18n/ui";
 import HeroSection from "../components/empleo/HeroSection.astro";
 import WhyJoinSection from "../components/empleo/WhyJoinSection.astro";
 import ValuesSection from "../components/empleo/ValuesSection.astro";
 import CtaSection from "../components/empleo/CtaSection.astro";
+interface Props {
+  alternates: Alternates;
+}
+
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
-<Layout title="Empleo">
+<Layout title={t("page.careers")} alternates={Astro.props.alternates}>
   <div class="isolate">
     <HeroSection />
     <WhyJoinSection />

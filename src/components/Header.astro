@@ -1,22 +1,35 @@
 ---
+import LanguagePicker from "./LanguagePicker.astro";
+import { getLangFromUrl } from "../i18n/config";
+import { localizedRoute, localizePath, type Alternates } from "../i18n/routes";
+import { useTranslations } from "../i18n/ui";
+
+interface Props {
+  alternates: Alternates;
+}
+
+const { alternates } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
 const leftLinks = [
-  { label: "Inicio", href: "/" },
-  { label: "Nosotros", href: "/nosotros" },
-  { label: "Contáctanos", href: "/contactanos" },
-  { label: "Servicios", href: "/servicios" },
+  { key: "home", label: t("nav.home"), href: localizedRoute("home", lang) },
+  { key: "nosotros", label: t("nav.about"), href: localizedRoute("nosotros", lang) },
+  { key: "contactanos", label: t("nav.contact"), href: localizedRoute("contactanos", lang) },
+  { key: "servicios", label: t("nav.services"), href: localizedRoute("servicios", lang) },
 ];
 
 const rightLinks = [
-  { label: "Normativas", href: "/normativas" },
-  { label: "Blog", href: "/blog" },
-  { label: "Empleo", href: "/empleo" },
-  { label: "Aliados", href: "/aliados" },
+  { key: "normativas", label: t("nav.regulations"), href: localizedRoute("normativas", lang) },
+  { key: "blog", label: t("nav.blog"), href: localizedRoute("blog", lang) },
+  { key: "empleo", label: t("nav.careers"), href: localizedRoute("empleo", lang) },
+  { key: "aliados", label: t("nav.partners"), href: localizedRoute("aliados", lang) },
 ];
 
 const serviciosItems = [
-  { name: "Trace Export", href: "/servicios/trace-export", description: "DPP para exportar a la Unión Europea", icon: `<path d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" stroke-linecap="round" stroke-linejoin="round" />` },
-  { name: "Trace Local", href: "/servicios/trace-local", description: "DPP para el mercado latinoamericano", icon: `<path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke-linecap="round" stroke-linejoin="round" /><path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" stroke-linecap="round" stroke-linejoin="round" />` },
-  { name: "Trace Manufacturer", href: "/servicios/trace-manufacturer", description: "DPP para fabricantes de telas e insumos", icon: `<path d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" stroke-linecap="round" stroke-linejoin="round" />` },
+  { name: "Trace Export", href: localizePath("/servicios/trace-export", lang), description: "DPP para exportar a la Unión Europea", icon: `<path d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" stroke-linecap="round" stroke-linejoin="round" />` },
+  { name: "Trace Local", href: localizePath("/servicios/trace-local", lang), description: "DPP para el mercado latinoamericano", icon: `<path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke-linecap="round" stroke-linejoin="round" /><path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" stroke-linecap="round" stroke-linejoin="round" />` },
+  { name: "Trace Manufacturer", href: localizePath("/servicios/trace-manufacturer", lang), description: "DPP para fabricantes de telas e insumos", icon: `<path d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" stroke-linecap="round" stroke-linejoin="round" />` },
 ];
 
 const allNavLinks = [
@@ -26,7 +39,7 @@ const allNavLinks = [
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isServiciosActive = currentPath.startsWith("/servicios");
+const isServiciosActive = currentPath.startsWith(localizedRoute("servicios", lang));
 ---
 
 <header class="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800">
@@ -88,7 +101,7 @@ const isServiciosActive = currentPath.startsWith("/servicios");
               ))}
             </div>
             <div class="bg-neutral-50 dark:bg-neutral-700/50">
-              <a href="/servicios" class="flex items-center justify-center gap-x-2.5 p-3 text-sm/6 font-semibold text-neutral-900 hover:bg-neutral-100 dark:text-white dark:hover:bg-neutral-700/50">
+              <a href={localizedRoute("servicios", lang)} class="flex items-center justify-center gap-x-2.5 p-3 text-sm/6 font-semibold text-neutral-900 hover:bg-neutral-100 dark:text-white dark:hover:bg-neutral-700/50">
                 Ver todos los servicios
               </a>
             </div>
@@ -99,7 +112,7 @@ const isServiciosActive = currentPath.startsWith("/servicios");
       </div>
 
       <!-- Logo (centered) -->
-      <a href="/" class="absolute left-1/2 -translate-x-1/2 shrink-0 lg:static lg:translate-x-0">
+      <a href={localizedRoute("home", lang)} class="absolute left-1/2 -translate-x-1/2 shrink-0 lg:static lg:translate-x-0">
         <img src="/logo_text-black.svg" alt="Textile Trace Latam" class="h-8 w-auto dark:hidden" />
         <img src="/logo_text-white.svg" alt="Textile Trace Latam" class="h-8 w-auto hidden dark:block" />
       </a>
@@ -119,6 +132,7 @@ const isServiciosActive = currentPath.startsWith("/servicios");
             {link.label}
           </a>
         ))}
+        <LanguagePicker lang={lang} alternates={alternates} />
       </div>
 
       <!-- Mobile hamburger -->
@@ -126,12 +140,17 @@ const isServiciosActive = currentPath.startsWith("/servicios");
         id="menu-open-btn"
         type="button"
         class="lg:hidden inline-flex items-center justify-center rounded-md p-2 text-primary-600 hover:bg-primary-50 dark:text-primary-300 dark:hover:bg-neutral-800"
-        aria-label="Open menu"
+        aria-label={t("header.openMenu")}
       >
         <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
         </svg>
       </button>
+
+      <!-- Mobile language picker -->
+      <div class="lg:hidden">
+        <LanguagePicker lang={lang} alternates={alternates} />
+      </div>
     </div>
   </nav>
 
@@ -156,7 +175,7 @@ const isServiciosActive = currentPath.startsWith("/servicios");
           id="menu-close-btn"
           type="button"
           class="inline-flex items-center justify-center rounded-md p-2 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-500 dark:hover:bg-neutral-700 dark:hover:text-white"
-          aria-label="Close menu"
+          aria-label={t("header.closeMenu")}
         >
           <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -166,9 +185,9 @@ const isServiciosActive = currentPath.startsWith("/servicios");
 
       <div class="mt-3 space-y-1 px-2">
         {allNavLinks.map((link) => (
-          link.label === "Servicios" ? (
+          link.key === "servicios" ? (
             <a
-              href="/servicios"
+              href={link.href}
               class:list={[
                 "block rounded-md px-3 py-2 text-base font-medium",
                 isServiciosActive
@@ -176,7 +195,7 @@ const isServiciosActive = currentPath.startsWith("/servicios");
                   : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-700 dark:hover:text-white",
               ]}
             >
-              Servicios
+              {link.label}
             </a>
           ) : (
             <a

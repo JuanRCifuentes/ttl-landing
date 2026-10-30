@@ -1,25 +1,27 @@
 ---
-import Layout from "../../../layouts/Layout.astro";
-import { getCollection, render } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import { render, type CollectionEntry } from "astro:content";
+import { getLangFromUrl, formatDate } from "../i18n/config";
+import { localizedRoute, type Alternates } from "../i18n/routes";
+import { useTranslations } from "../i18n/ui";
 
-export async function getStaticPaths() {
-  const guias = await getCollection("guias");
-  return guias.map((guia) => ({
-    params: { id: guia.id },
-    props: { guia },
-  }));
+interface Props {
+  entry: CollectionEntry<"guias">;
+  alternates: Alternates;
 }
 
-const { guia } = Astro.props;
+const { entry: guia, alternates } = Astro.props;
 const { Content } = await render(guia);
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
-<Layout title={guia.data.title}>
+<Layout title={guia.data.title} description={guia.data.description} alternates={alternates}>
   <article class="bg-background pt-8 pb-24 sm:pt-12 sm:pb-32">
     <div class="mx-auto max-w-4xl px-6 lg:px-8">
       <div class="mx-auto max-w-3xl text-center">
         <time datetime={guia.data.date.toISOString()} class="text-sm text-neutral-500 dark:text-neutral-400">
-          {guia.data.date.toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" })}
+          {formatDate(guia.data.date, lang)}
         </time>
         <h1 class="mt-6 text-4xl font-semibold tracking-tight text-pretty text-neutral-900 sm:text-5xl dark:text-white">{guia.data.title}</h1>
         <p class="mt-4 text-lg/8 text-neutral-600 dark:text-neutral-400">{guia.data.description}</p>
@@ -30,7 +32,7 @@ const { Content } = await render(guia);
       </div>
 
       <div class="mt-12 text-center">
-        <a href="/soporte/guias" class="text-sm/6 font-semibold text-primary-600 dark:text-primary-400">&larr; Volver a guías</a>
+        <a href={localizedRoute("guias", lang)} class="text-sm/6 font-semibold text-primary-600 dark:text-primary-400">&larr; {t("guides.back")}</a>
       </div>
     </div>
   </article>

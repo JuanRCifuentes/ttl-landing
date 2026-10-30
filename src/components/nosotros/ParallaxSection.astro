@@ -1,7 +1,10 @@
 ---
-import { getEntry } from "astro:content";
+import { getLangFromUrl } from "../../i18n/config";
+import { getLocalizedEntry } from "../../i18n/content";
 
-const { image, imageDark, imageMobile, imageMobileDark, imageAlt } = (await getEntry("nosotrosParallax", "parallax"))!.data;
+const lang = getLangFromUrl(Astro.url);
+
+const { image, imageDark, imageMobile, imageMobileDark, imageAlt } = (await getLocalizedEntry("nosotrosParallax", "parallax", lang)).data;
 const dark = imageDark || image;
 const mobile = imageMobile || image;
 const mobileDark = imageMobileDark || imageMobile || dark;

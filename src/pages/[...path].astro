@@ -1,0 +1,62 @@
+---
+/*
+ * Single router for every page in every language. URLs come from the route
+ * table in src/i18n/routes.ts, the page list from src/views/index.ts, and the
+ * page bodies from src/views/. Spanish pages have no prefix (/nosotros), the
+ * other locales do (/en/about).
+ */
+import type { GetStaticPaths } from "astro";
+import type { CollectionEntry } from "astro:content";
+import { locales, type Lang } from "../i18n/config";
+import { entryPath, getLocalizedCollection } from "../i18n/content";
+import { localizedRoute, routeAlternates, type Alternates } from "../i18n/routes";
+import { entryPages, pages, type EntryPageKey, type PageKey } from "../views";
+
+export const getStaticPaths = (async () => {
+  // `/en/about` → `en/about`; `/` → undefined (the site root).
+  const toParam = (path: string) => (path === "/" ? undefined : path.slice(1));
+  const paths = [];
+
+  for (const key of Object.keys(pages) as PageKey[]) {
+    const alternates = routeAlternates(key);
+    for (const lang of locales) {
+      paths.push({
+        params: { path: toParam(localizedRoute(key, lang)) },
+        props: { kind: "page" as const, key, alternates },
+      });
+    }
+  }
+
+  for (const key of Object.keys(entryPages) as EntryPageKey[]) {
+    const { collection } = entryPages[key];
+    const byLang = Object.fromEntries(
+      await Promise.all(locales.map(async (lang) => [lang, await getLocalizedCollection(collection, lang)])),
+    ) as Record<Lang, CollectionEntry<typeof collection>[]>;
+
+    // getLocalizedCollection keeps the order of the Spanish originals, so index i is the same entry in every locale.
+    byLang.es.forEach((_, i) => {
+      const alternates = Object.fromEntries(
+        locales.map((lang) => [lang, entryPath(key, byLang[lang][i], lang)]),
+      ) as Alternates;
+      for (const lang of locales) {
+        paths.push({
+          params: { path: toParam(alternates[lang]) },
+          props: { kind: "entry" as const, key, alternates, entry: byLang[lang][i] },
+        });
+      }
+    });
+  }
+
+  return paths;
+}) satisfies GetStaticPaths;
+
+type Props =
+  | { kind: "page"; key: PageKey; alternates: Alternates }
+  | { kind: "entry"; key: EntryPageKey; alternates: Alternates; entry: CollectionEntry<"blog" | "normativas" | "guias" | "servicios"> };
+
+const props = Astro.props as Props;
+const View = (props.kind === "page" ? pages[props.key].view : entryPages[props.key].view) as any;
+const extraProps = props.kind === "page" ? ((pages[props.key] as { props?: object }).props ?? {}) : { entry: props.entry };
+---
+
+<View alternates={props.alternates} {...extraProps} />

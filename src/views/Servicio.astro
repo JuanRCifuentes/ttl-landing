@@ -1,20 +1,22 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import { getCollection, render } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import { render, type CollectionEntry } from "astro:content";
+import { getLangFromUrl } from "../i18n/config";
+import { localizedRoute, type Alternates } from "../i18n/routes";
+import { useTranslations } from "../i18n/ui";
 
-export async function getStaticPaths() {
-  const servicios = await getCollection("servicios");
-  return servicios.map((servicio) => ({
-    params: { id: servicio.id },
-    props: { servicio },
-  }));
+interface Props {
+  entry: CollectionEntry<"servicios">;
+  alternates: Alternates;
 }
 
-const { servicio } = Astro.props;
+const { entry: servicio, alternates } = Astro.props;
 const { Content } = await render(servicio);
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
-<Layout title={servicio.data.name}>
+<Layout title={servicio.data.name} description={servicio.data.description} alternates={alternates}>
   <article class="isolate">
     <div class="px-6 pt-8 pb-16 lg:px-8">
       <div class="mx-auto max-w-2xl pt-12 text-center sm:pt-20">
@@ -27,7 +29,7 @@ const { Content } = await render(servicio);
         <Content />
       </div>
       <div class="mt-12 text-center">
-        <a href="/servicios" class="text-sm/6 font-semibold text-primary-600 dark:text-primary-400">&larr; Volver a servicios</a>
+        <a href={localizedRoute("servicios", lang)} class="text-sm/6 font-semibold text-primary-600 dark:text-primary-400">&larr; {t("services.back")}</a>
       </div>
     </div>
   </article>
