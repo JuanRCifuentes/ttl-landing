@@ -6,26 +6,23 @@ annualPrice: "$"
 cta: Más información
 linkText: "Hablar con un asesor"
 linkHref: "https://textiletracelatam.com/contactanos/"
-
-order: 3
+order: 4
 features:
-  - Creado para marcas consolidadas que buscan aprovechar el Pasaporte Digital de Producto más allá del cumplimiento, utilizando la información para fortalecer su marca, generar confianza y prepararse para competir en mercados cada vez más exigentes.
+  - Creado para empresas con múltiples líneas de producto, altos volúmenes de producción y cadenas de suministro complejas que necesitan una solución preparada para acompañar la escala, la evolución y los desafíos de su operación.
 ---
 
 ## ¿Qué es Trace Pro?
 
-Trace Pro es nuestra solución diseñada para marcas que entienden que la trazabilidad no es solo una obligación, sino una oportunidad para diferenciarse.
-
-A través de un Pasaporte Digital de Producto, la información de cada producto se convierte en una herramienta para comunicar con transparencia, fortalecer la confianza de clientes y aliados comerciales, y respaldar el crecimiento de la marca con información estructurada y preparada para el futuro.
+Trace Pro es nuestra solución diseñada para empresas que gestionan operaciones de gran escala y necesitan integrar la trazabilidad como parte de su estrategia empresarial.
+A través del Pasaporte Digital de Producto, centralizas la información de un amplio portafolio de productos, fortaleces la transparencia de tu organización y construyes una base preparada para responder a los desafíos regulatorios, comerciales y de sostenibilidad de los mercados internacionales.
 
 ## ¿Para quién es?
 
-Trace Pro fue creado para marcas que quieren convertir la transparencia en parte de su propuesta de valor.
-- Marcas consolidadas con un portafolio amplio de productos.
-- Empresas que buscan fortalecer la confianza de clientes y aliados comerciales.
-- Marcas que desean diferenciarse a través de la transparencia y la trazabilidad.
-- Empresas que buscan prepararse para los nuevos estándares internacionales.
-- Marcas que entienden la información como un activo estratégico para su crecimiento.
+- Empresas con múltiples líneas o categorías de producto.
+- Fabricantes con altos volúmenes de producción.
+- Marcas con cadenas de suministro nacionales e internacionales.
+- Organizaciones que gestionan información de múltiples proveedores y procesos.
+- Empresas que buscan integrar la trazabilidad dentro de su estrategia de crecimiento y competitividad.
 
 ## ¿Cómo funciona?
 
@@ -38,8 +35,8 @@ Nuestro equipo te acompaña durante todo el proceso para que puedas implementar 
 
 ## Beneficios clave
 
-- Fortalece el posicionamiento de tu marca a través de la transparencia.
-- Genera confianza con información clara, estructurada y accesible.
-- Transforma la trazabilidad en una herramienta de comunicación y diferenciación.
-- Prepárate para responder a las nuevas exigencias de los mercados internacionales.
-- Construye una estrategia de información preparada para crecer junto con tu empresa.
+- Gestiona la trazabilidad de operaciones complejas con una solución preparada para crecer junto con tu empresa.
+- Fortalece la transparencia en toda tu cadena de valor mediante información estructurada y confiable.
+- Prepárate para responder a las nuevas exigencias de los mercados internacionales con una base sólida de información.
+- Impulsa la colaboración entre los diferentes actores de tu cadena de suministro.
+- Convierte la trazabilidad en un activo estratégico que fortalezca la competitividad y la resiliencia de tu organización.

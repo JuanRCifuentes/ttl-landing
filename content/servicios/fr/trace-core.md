@@ -1,40 +1,43 @@
 ---
-name: Trace Local
-description: Un DPP idéal pour les marques qui veulent montrer l'histoire derrière leurs produits, avec la possibilité de passer à Trace Export lorsqu'elles souhaitent exporter.
+name: Trace Core
+description: Un DPP idéal pour les marques qui veulent montrer l'histoire derrière leurs produits et respecter les réglementations exigées pour exporter vers l'Union européenne.
 monthlyPrice: ""
 annualPrice: ""
 cta: En savoir plus
-linkText: "Voir la démo"
-linkHref: "https://dp=69"
-order: 2
+linkText: "Parler à un conseiller"
+linkHref: "https://textiletracelatam.com/contactanos/"
+order: 3
 features:
-  - Passeport numérique de produit (DPP)
-  - Traçabilité de l'origine locale
-  - Analyses de base
-  - Assistance sous 48 heures
-  - Passage à Trace Export disponible
+  - Conçu pour les marques en expansion et les collections à plus grand volume qui recherchent une manière pratique de gérer les informations de leurs produits, de renforcer leur transparence et de bâtir une traçabilité prête à évoluer avec leur activité.
 ---
 
-## Qu'est-ce que Trace Local ?
+## Qu'est-ce que Trace Core ?
 
-Trace Local est notre solution de traçabilité pensée pour les marques qui opèrent sur le marché latino-américain et souhaitent raconter l'histoire derrière leurs produits. Elle inclut la possibilité de passer à Trace Export lorsque vous décidez d'exporter.
+Trace Core est notre solution pour les marques qui ont dépassé le stade des productions limitées et qui ont besoin d'un moyen simple d'organiser les informations d'un plus grand nombre de produits.
+
+Grâce à un passeport numérique de produit, vous centralisez les informations essentielles de chaque référence et construisez une base solide de traçabilité qui renforce la confiance de vos clients et prépare votre entreprise aux nouveaux défis du marché.
 
 ## Pour qui ?
 
-- Les marques locales qui tiennent à la transparence envers leurs consommateurs.
-- Les entreprises en croissance qui prévoient d'exporter à l'avenir.
-- Les entreprises qui veulent se démarquer grâce à la traçabilité, sans la complexité des réglementations internationales.
+- Les marques avec des collections permanentes ou des saisons à plus grand volume.
+- Les entreprises qui gèrent de nombreuses références produit.
+- Les marques qui cherchent à organiser plus efficacement les informations de leurs produits.
+- Les entreprises qui souhaitent renforcer leur transparence sans complexifier leurs processus.
+- Les marques qui veulent se préparer aux futures exigences de traçabilité et aux marchés internationaux.
 
 ## Comment ça marche ?
 
-1. **Enregistrement simplifié :** documentez rapidement l'origine et le processus de vos produits.
-2. **Passeport numérique :** générez un DPP avec QR code pour que vos clients découvrent l'histoire de chaque produit.
-3. **Analyses :** accédez à des indicateurs de base sur l'utilisation et la consultation de vos passeports numériques.
-4. **Évolutivité :** lorsque vous êtes prêt à exporter, passez à l'offre Trace Export sans perdre vos données.
+Notre équipe vous accompagne tout au long du processus pour que vous puissiez mettre en place vos premiers passeports numériques de produit en toute simplicité.
+
+1. **L'histoire de votre produit :** Nous rassemblons les informations que vous souhaitez communiquer sur chaque pièce, de ses matières et de son origine jusqu'aux détails qui rendent votre marque unique.
+2. **Nous créons votre passeport numérique de produit :** Notre équipe structure, organise et transforme vos informations en un passeport numérique de produit interactif, conforme aux normes internationales.
+3. **Recevez votre passeport et votre code QR :** Chaque produit reçoit un code QR unique pour que vos clients puissent découvrir l'histoire derrière la pièce et se connecter à votre marque d'une manière différente.
+4. **Tirez le meilleur parti de votre DPP :** Mettez à jour votre passeport numérique quand vous le souhaitez et profitez de toutes les possibilités qu'il offre pour communiquer, créer du lien et accompagner vos clients au-delà du point de vente.
 
 ## Principaux avantages
 
-- **Une transparence accessible** sans complexité réglementaire.
-- **Un lien avec le consommateur** grâce à l'histoire de chaque produit.
-- **Une trajectoire de croissance** claire vers les marchés internationaux.
-- **Un prix accessible** pour les marques en phase de croissance.
+- Organisez les informations d'un plus grand volume de produits de manière claire et structurée.
+- Renforcez la confiance de vos clients en partageant des informations transparentes et accessibles.
+- Optimisez la gestion de vos collections grâce à une base d'informations prête à évoluer.
+- Préparez-vous à répondre aux nouvelles exigences des marchés internationaux.
+- Construisez une traçabilité solide sans ajouter de complexité inutile à votre activité.

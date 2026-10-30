@@ -6,7 +6,7 @@ annualPrice: "$"
 cta: En savoir plus
 linkText: "Parler à un conseiller"
 linkHref: "/contactanos"
-order: 1
+order: 2
 features:
   - Conçu pour les marques de créateurs, les ateliers et les collections en édition limitée qui veulent mettre en valeur la valeur, l'origine et l'authenticité de chaque pièce grâce à un passeport numérique de produit.
 ---

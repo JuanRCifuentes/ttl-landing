@@ -6,7 +6,7 @@ annualPrice: "$"
 cta: Más información
 linkText: "Hablar con un asesor"
 linkHref: "https://textiletracelatam.com/contactanos/"
-order: 1
+order: 2
 features:
   - Creado para marcas de autor, ateliers y colecciones de edición limitada que quieren resaltar el valor, el origen y la autenticidad de cada pieza a través de un Pasaporte Digital de Producto.
 ---

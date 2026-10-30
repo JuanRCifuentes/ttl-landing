@@ -6,7 +6,7 @@ annualPrice: "$"
 cta: Mais informações
 linkText: "Falar com um consultor"
 linkHref: "/contactanos"
-order: 1
+order: 2
 features:
   - Criado para marcas autorais, ateliês e coleções de edição limitada que querem destacar o valor, a origem e a autenticidade de cada peça por meio de um Passaporte Digital de Produto.
 ---

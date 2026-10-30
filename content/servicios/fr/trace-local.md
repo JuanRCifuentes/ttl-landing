@@ -1,43 +1,36 @@
 ---
-name: Trace Test
-description: Un DPP idéal pour les fabricants de tissus et de fournitures qui veulent démontrer la qualité de leurs produits et de leurs processus. Idéal pour respecter les réglementations exigées pour exporter vers l'Union européenne.
-monthlyPrice: "$"
-annualPrice: "$"
-cta: Contacter l'équipe commerciale
+name: Trace Local
+description: Un DPP idéal pour les marques qui veulent montrer l'histoire derrière leurs produits, avec la possibilité de passer à l'un de nos services d'exportation lorsqu'elles souhaitent exporter.
+monthlyPrice: ""
+annualPrice: ""
+cta: En savoir plus
 linkText: "Parler à un conseiller"
-linkHref: "/aliados"
-cardColor: black
-order: 3
+linkHref: "https://textiletracelatam.com/contactanos/"
+order: 1
 features:
-  - Produits illimités
-  - Traçabilité complète des fournitures
-  - Analyses avancées
-  - Assistance dédiée en 1 heure
-  - Automatisation des rapports
-  - Outils de conformité
+  - Conçu pour les marques de créateurs, les ateliers et les collections en édition limitée qui veulent montrer leur impact tout en soulignant la valeur, l'origine et l'authenticité de chaque pièce grâce à un passeport numérique de produit.
 ---
 
-## Qu'est-ce que Trace Manufacturer ?
+## Qu'est-ce que Trace Local ?
 
-Trace Manufacturer est notre solution spécialisée pour les fabricants de tissus, de fils et de fournitures textiles. Elle permet de démontrer la qualité, l'origine et les processus de production de vos matières, en facilitant la conformité réglementaire pour toute la chaîne.
+Trace Local est notre solution de traçabilité pensée pour les marques non exportatrices qui souhaitent donner plus de visibilité à leurs produits et communiquer des informations pertinentes sur leur origine, leurs matières, leurs processus et leurs pratiques durables. Elle inclut la possibilité d'évoluer vers n'importe lequel de nos services d'exportation lorsqu'elles décident d'exporter.
 
 ## Pour qui ?
 
-- Les fabricants de tissus et de fournitures textiles.
-- Les fournisseurs qui doivent certifier leurs processus auprès de marques exportatrices.
-- Les entreprises manufacturières qui cherchent à respecter les réglementations internationales de traçabilité.
+- Les marques qui mènent des processus ou des initiatives durables et éthiques, avec un impact positif.
+- Les marques locales qui veulent montrer ce qui les rend uniques.
+- Les entreprises en croissance qui n'exportent pas encore ou qui prévoient d'exporter à l'avenir.
 
 ## Comment ça marche ?
 
-1. **Enregistrement des fournitures :** documentez chaque matière, son origine, sa composition et son processus de fabrication.
-2. **Traçabilité des processus :** cartographiez chaque étape de votre processus de production avec des preuves vérifiables.
-3. **Lien avec les marques :** partagez vos informations de traçabilité directement avec les marques qui utilisent vos fournitures.
-4. **Rapports automatisés :** générez automatiquement des rapports périodiques de conformité et de durabilité.
+1. **Enregistrement :** Documentez rapidement l'origine et le processus de fabrication de vos produits, démontrez votre impact et racontez votre histoire.
+2. **Passeport numérique :** Générez un DPP avec code QR pour que vos clients découvrent l'histoire de chaque produit.
+3. **Statistiques :** Accédez à des indicateurs de base sur l'utilisation et la consultation de vos passeports numériques.
+4. **Évolutivité :** Lorsque vous êtes prêt à exporter, passez à l'un de nos services d'exportation sans perdre vos données.
 
 ## Principaux avantages
 
-- **Produits illimités** sans restriction de volume.
-- **Assistance dédiée** avec un délai de réponse d'une heure.
-- **Automatisation complète** des rapports et des audits.
-- **Positionnement comme fournisseur de confiance** auprès des marques exportatrices.
-- **Conformité réglementaire** prête pour les marchés européens et internationaux.
+- **Une transparence accessible** sans complexité réglementaire.
+- **Un lien avec le consommateur** grâce à l'histoire de chaque produit.
+- **Une voie de croissance claire** vers les marchés internationaux.
+- **Un prix abordable** pour les marques en phase de croissance.

@@ -6,7 +6,7 @@ annualPrice: "$"
 cta: Learn more
 linkText: "Talk to an advisor"
 linkHref: "/contactanos"
-order: 1
+order: 2
 features:
   - Created for designer brands, ateliers and limited-edition collections that want to highlight the value, origin and authenticity of each piece through a Digital Product Passport.
 ---

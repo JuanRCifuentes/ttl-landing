@@ -6,7 +6,7 @@ annualPrice: ""
 cta: Más información
 linkText: "Hablar con un asesor"
 linkHref: "https://textiletracelatam.com/contactanos/"
-order: 2
+order: 3
 features:
   - Creado para marcas en expansión y colecciones de mayor volumen que buscan una forma práctica de gestionar la información de sus productos, fortalecer su transparencia y construir una trazabilidad preparada para crecer junto con su operación.
 ---

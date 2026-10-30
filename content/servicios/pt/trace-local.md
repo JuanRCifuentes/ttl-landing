@@ -1,43 +1,36 @@
 ---
-name: Trace Test
-description: Um DPP ideal para fabricantes de tecidos e insumos que querem demonstrar a qualidade de seus produtos e processos. Ideal para cumprir as regulamentações exigidas para exportar para a União Europeia.
-monthlyPrice: "$"
-annualPrice: "$"
-cta: Falar com vendas
+name: Trace Local
+description: Um DPP ideal para marcas que querem mostrar a história por trás de seus produtos, com a possibilidade de migrar para qualquer um dos serviços de exportação quando quiserem exportar.
+monthlyPrice: ""
+annualPrice: ""
+cta: Saiba mais
 linkText: "Falar com um consultor"
-linkHref: "/aliados"
-cardColor: black
-order: 3
+linkHref: "https://textiletracelatam.com/contactanos/"
+order: 1
 features:
-  - Produtos ilimitados
-  - Rastreabilidade completa de insumos
-  - Análises avançadas
-  - Suporte dedicado em 1 hora
-  - Automação de relatórios
-  - Ferramentas de conformidade
+  - Criado para marcas autorais, ateliês e coleções de edição limitada que querem mostrar seus impactos enquanto destacam o valor, a origem e a autenticidade de cada peça por meio de um Passaporte Digital de Produto.
 ---
 
-## O que é o Trace Manufacturer?
+## O que é o Trace Local?
 
-O Trace Manufacturer é a nossa solução especializada para fabricantes de tecidos, fios e insumos têxteis. Permite demonstrar a qualidade, a origem e os processos de produção dos seus materiais, facilitando a conformidade regulatória para toda a cadeia.
+O Trace Local é nossa solução de rastreabilidade pensada para marcas não exportadoras que desejam dar mais visibilidade aos seus produtos e comunicar informações relevantes sobre sua origem, materiais, processos e práticas de sustentabilidade. Inclui a possibilidade de evoluir para qualquer um dos serviços de exportação quando decidirem exportar.
 
 ## Para quem é?
 
-- Fabricantes de tecidos e insumos têxteis.
-- Fornecedores que precisam certificar seus processos perante marcas exportadoras.
-- Empresas manufatureiras que buscam cumprir regulamentações internacionais de rastreabilidade.
+- Marcas com processos ou iniciativas sustentáveis e éticas que geram um impacto positivo.
+- Marcas locais que querem mostrar o que as torna únicas.
+- Empresas em crescimento que não exportam ou que planejam exportar no futuro.
 
 ## Como funciona?
 
-1. **Registro de insumos:** documente cada material, sua origem, composição e processo de fabricação.
-2. **Rastreabilidade de processos:** mapeie cada etapa do seu processo produtivo com evidências verificáveis.
-3. **Conexão com marcas:** compartilhe suas informações de rastreabilidade diretamente com as marcas que usam seus insumos.
-4. **Relatórios automatizados:** gere relatórios periódicos de conformidade e sustentabilidade de forma automática.
+1. **Registro:** Documente a origem e o processo dos seus produtos de forma ágil, demonstre seu impacto e conte sua história.
+2. **Passaporte digital:** Gere um DPP com código QR para que seus clientes conheçam a história de cada produto.
+3. **Análises:** Acesse métricas básicas sobre o uso e a consulta dos seus passaportes digitais.
+4. **Escalabilidade:** Quando estiver pronto para exportar, migre seu plano para qualquer um dos serviços de exportação sem perder dados.
 
 ## Principais benefícios
 
-- **Produtos ilimitados** sem restrições de volume.
-- **Suporte dedicado** com tempo de resposta de 1 hora.
-- **Automação completa** de relatórios e auditorias.
-- **Posicionamento como fornecedor confiável** perante marcas exportadoras.
-- **Conformidade regulatória** pronta para os mercados europeus e internacionais.
+- **Transparência acessível** sem complexidade regulatória.
+- **Conexão com o consumidor** por meio da história de cada produto.
+- **Caminho de crescimento** claro rumo aos mercados internacionais.
+- **Preço acessível** para marcas em fase de crescimento.

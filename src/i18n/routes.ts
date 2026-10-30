@@ -36,7 +36,7 @@ export function localizedRoute(key: RouteKey, lang: Lang): string {
 
 /**
  * Translate an internal Spanish href (as written in content frontmatter, e.g.
- * `/servicios`, `/servicios/trace-export#x` or `https://textiletracelatam.com/contactanos/`)
+ * `/servicios`, `/servicios/trace-origins#x` or `https://textiletracelatam.com/contactanos/`)
  * into its equivalent for `lang`. External links, anchors, `mailto:` and paths that
  * already carry a locale prefix are returned unchanged, as are paths that are not
  * pages (assets, the /ig and /linkedin redirects). For entry pages the route
