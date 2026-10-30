@@ -1,5 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { getLangFromUrl } from "../i18n/config";
+import type { Alternates } from "../i18n/routes";
+import { useTranslations } from "../i18n/ui";
 import HeroSection from "../components/home/HeroSection.astro";
 import TrustSection from "../components/home/TrustSection.astro";
 import FeaturesSection from "../components/home/FeaturesSection.astro";
@@ -7,9 +10,14 @@ import HowItWorksSection from "../components/home/HowItWorksSection.astro";
 import MissionSection from "../components/home/MissionSection.astro";
 import BlogSection from "../components/home/BlogSection.astro";
 import CtaSection from "../components/home/CtaSection.astro";
+interface Props {
+  alternates: Alternates;
+}
+
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
-<Layout title="Home">
+<Layout title={t("page.home")} alternates={Astro.props.alternates}>
   <div class="isolate">
     <HeroSection />
     <TrustSection />

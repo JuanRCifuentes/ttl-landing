@@ -1,0 +1,3 @@
+---
+socialsLabel: "Suivez-nous"
+---

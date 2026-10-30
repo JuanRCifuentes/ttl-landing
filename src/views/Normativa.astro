@@ -1,19 +1,21 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import { getCollection, render } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import { render, type CollectionEntry } from "astro:content";
+import { getLangFromUrl, formatDate } from "../i18n/config";
+import { localizedRoute, type Alternates } from "../i18n/routes";
+import { categoryLabel, useTranslations } from "../i18n/ui";
 import { readFileSync } from "node:fs";
-import { resolveRegions, regionDisplayLabels } from "../../regions";
+import { resolveRegions, regionDisplayLabels } from "../regions";
 
-export async function getStaticPaths() {
-  const normativas = await getCollection("normativas");
-  return normativas.map((normativa) => ({
-    params: { id: normativa.id },
-    props: { normativa },
-  }));
+interface Props {
+  entry: CollectionEntry<"normativas">;
+  alternates: Alternates;
 }
 
-const { normativa } = Astro.props;
+const { entry: normativa, alternates } = Astro.props;
 const { Content } = await render(normativa);
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 
 const categoryColors: Record<string, { bg: string; text: string }> = {
   Ambiental: {
@@ -39,10 +41,10 @@ const categories = normativa.data.category;
 
 const mapSvg = readFileSync("public/world-map.svg", "utf-8");
 const resolvedRegions = resolveRegions(normativa.data.region);
-const labels = regionDisplayLabels(normativa.data.region);
+const labels = regionDisplayLabels(normativa.data.region, lang);
 ---
 
-<Layout title={normativa.data.title}>
+<Layout title={normativa.data.title} description={normativa.data.description} alternates={alternates}>
   <article class="bg-background pt-8 pb-24 sm:pt-12 sm:pb-32">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
       <!-- TOC + Content layout -->
@@ -54,7 +56,7 @@ const labels = regionDisplayLabels(normativa.data.region);
             type="button"
             class="flex w-full items-center justify-between p-4 lg:pointer-events-none"
           >
-            <h2 class="text-sm font-semibold text-primary-600 lg:text-xs lg:uppercase lg:tracking-wide lg:text-neutral-500 dark:text-primary-400 dark:lg:text-neutral-400">Contenido</h2>
+            <h2 class="text-sm font-semibold text-primary-600 lg:text-xs lg:uppercase lg:tracking-wide lg:text-neutral-500 dark:text-primary-400 dark:lg:text-neutral-400">{t("toc.title")}</h2>
             <svg id="toc-chevron" class="size-5 text-primary-500 transition-transform duration-200 dark:text-primary-400 lg:hidden" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.832 6.29 12.77a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z" clip-rule="evenodd" />
             </svg>
@@ -66,18 +68,18 @@ const labels = regionDisplayLabels(normativa.data.region);
         <div class="min-w-0">
           <!-- Header -->
           <div class="mb-12">
-            <a href="/normativas" class="text-sm/6 font-semibold text-primary-600 dark:text-primary-400">&larr; Volver a normativas</a>
+            <a href={localizedRoute("normativas", lang)} class="text-sm/6 font-semibold text-primary-600 dark:text-primary-400">&larr; {t("regulations.back")}</a>
             <div class="mt-6 flex flex-wrap items-center gap-3">
               {categories.map((cat) => {
                 const color = categoryColors[cat] || defaultColor;
                 return (
                   <span class={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${color.bg} ${color.text}`}>
-                    {cat}
+                    {categoryLabel(cat, lang)}
                   </span>
                 );
               })}
               <time datetime={normativa.data.date.toISOString()} class="text-sm text-neutral-500 dark:text-neutral-400">
-                {normativa.data.date.toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" })}
+                {formatDate(normativa.data.date, lang)}
               </time>
             </div>
             <h1 class="mt-4 text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl dark:text-white">{normativa.data.title}</h1>
@@ -86,7 +88,7 @@ const labels = regionDisplayLabels(normativa.data.region);
 
           <!-- Region map -->
           <div class="mb-12">
-            <h2 class="text-center text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">Aplica en</h2>
+            <h2 class="text-center text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">{t("regulations.appliesIn")}</h2>
             <div class="mt-2 flex flex-wrap justify-center gap-2">
               {labels.map((label) => (
                 <span class="inline-flex items-center rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-500/10 dark:text-primary-400">
@@ -108,7 +110,7 @@ const labels = regionDisplayLabels(normativa.data.region);
           </div>
 
           <div class="mt-12 mb-20 lg:mb-0">
-            <a href="/normativas" class="text-sm/6 font-semibold text-primary-600 dark:text-primary-400">&larr; Volver a normativas</a>
+            <a href={localizedRoute("normativas", lang)} class="text-sm/6 font-semibold text-primary-600 dark:text-primary-400">&larr; {t("regulations.back")}</a>
           </div>
         </div>
       </div>
